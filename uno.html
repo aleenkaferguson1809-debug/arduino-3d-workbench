@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELEGOO UNO R3 3D model</title>
+<meta name="claude:search" content="Interactive 3D model of the ELEGOO UNO R3 microcontroller board at true 1:1 scale in millimetres. Orbit it or jump to top, bottom, front, back, left and right views, show pin labels and key dimensions, tap any part to identify it, and download an STL. Works like a CAD part viewer or product 3D viewer for an Arduino UNO compatible board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#18191c);--stage:light-dark(#eeede9,#111214);--ink:light-dark(#16181d,#eceef2);--muted:light-dark(#5b5f69,#a2a7b1);
+  --line:light-dark(#dedcd6,#2c2e33);--chip:light-dark(#f4f3f0,#222428);--blue:light-dark(#1c4aa0,#7ea6ff);--red:light-dark(#c8262d,#ff6b6f);
+  --on:light-dark(#1c4aa0,#3a6fd8);--onink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;display:grid;grid-template-columns:minmax(0,1fr) 370px;height:100dvh}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:899px){body{display:block;height:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:relative;background:var(--stage);overflow:hidden;height:100dvh}
+#view{position:absolute;inset:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#labels{position:absolute;inset:0;pointer-events:none}
+.head{position:absolute;z-index:2;left:20px;top:16px;right:20px;display:flex;gap:12px 20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+.head>*{pointer-events:auto}
+.title h1{font:600 30px/1.05 "IBM Plex Sans",sans-serif;letter-spacing:-.01em}
+.title p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tg,.seg button,.views button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap}
+.tg[aria-pressed=true],.seg button[aria-pressed=true],.views button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
+.seg{display:flex;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:3px;gap:2px}
+.seg button{border:0;min-height:36px;padding:0 12px;border-radius:18px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.foot{position:absolute;left:0;right:0;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
+#cap{margin:0;font-size:14px;color:var(--muted);background:color-mix(in srgb,var(--stage) 80%,transparent);padding:2px 10px;border-radius:10px;text-align:center}
+.views{display:flex;gap:6px;pointer-events:auto;overflow-x:auto;max-width:100%;padding:4px;border-radius:28px;background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);scrollbar-width:none}
+.views button{border:0;min-width:56px;flex:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;pointer-events:none}
+#loading[hidden]{display:none}
+.pl{pointer-events:none}
+.pl span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font:600 11px/1 "IBM Plex Sans Condensed","Arial Narrow",sans-serif;padding:4px 2px;border-radius:4px;white-space:nowrap;background:#e8eef9;color:#1c4aa0;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.pl.ana span{background:#e1f2e7;color:#146334}.pl.pwr span{background:#fbe3e2;color:#a3221b}
+.pl.gnd span{background:#26272b;color:#fff}.pl.ser span{background:#fff0d1;color:#80530a}
+.pl.i2c span{background:#ddf2f1;color:#0c6464}.pl.ref span,.pl.nc span{background:#edebe6;color:#4b4e55}
+.dl{font:600 12px/1 "IBM Plex Sans",sans-serif;color:#fff;background:var(--red);padding:4px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.dl.s{font-size:11px;padding:3px 5px;background:color-mix(in srgb,var(--red) 88%,#000)}
+@media (max-width:899px){#stage{height:auto;display:flex;flex-direction:column}#view{position:relative;inset:auto;height:60svh;min-height:380px}.head{position:static;padding:14px 12px 4px}.title h1{font-size:23px}.title p{font-size:13px}.tg{padding:0 12px;font-size:14px}.tools{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;scrollbar-width:none;padding-bottom:2px}.tools>*{flex:none}}
+@media (max-width:520px){.pl span{font-size:9.5px;padding:3px 1px}}
+</style>
+<section id="stage" aria-label="3D model of the board">
+  <div class="head">
+    <div class="title"><h1>ELEGOO UNO R3</h1><p>Interactive 3D model · true scale in mm</p></div>
+    <div class="tools">
+      <button class="tg" id="tLabels" aria-pressed="false">Pin labels</button>
+      <button class="tg" id="tDims" aria-pressed="false">Dimensions</button>
+      <button class="tg" id="tPower" aria-pressed="false">Power on</button>
+      <div class="seg" role="group" aria-label="Board colour">
+        <button data-color="blue" aria-pressed="true">Blue</button>
+        <button data-color="black" aria-pressed="false">Black</button>
+      </div>
+    </div>
+  </div>
+  <div id="view">
+    <canvas id="gl" tabindex="0" aria-label="Interactive 3D model. Drag to orbit, pinch or scroll to zoom, tap a part to identify it."></canvas>
+    <div id="labels"></div>
+    <div id="loading">Building the board…</div>
+    <div class="foot">
+      <p id="cap">3D view — drag to orbit, pinch to zoom, tap a part</p>
+      <nav class="views" aria-label="Views">
+        <button data-view="iso" aria-pressed="true">3D</button>
+        <button data-view="top" aria-pressed="false">Top</button>
+        <button data-view="bottom" aria-pressed="false">Bottom</button>
+        <button data-view="front" aria-pressed="false">Front</button>
+        <button data-view="back" aria-pressed="false">Back</button>
+        <button data-view="left" aria-pressed="false">Left</button>
+        <button data-view="right" aria-pressed="false">Right</button>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+#panel{border-left:1px solid var(--line);overflow-y:auto;height:100dvh;padding:22px 22px 28px;display:flex;flex-direction:column;gap:22px}
+#card{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:var(--chip)}
+#card .role{font-size:13px;color:var(--muted);margin:0 0 4px}
+#card h2{font-size:22px;font-weight:600}
+#card p.d{margin:8px 0 0;font-size:15px}
+#card .kind{display:inline-block;font:600 12px/1 "IBM Plex Sans Condensed",sans-serif;padding:4px 7px;border-radius:6px;margin-top:10px;background:var(--bg);border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:500}
+#panel h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:14.5px;margin:0}
+.specs dt{color:var(--muted)}.specs dd{margin:0}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.big div{border-top:2px solid var(--ink);padding-top:6px}
+.big b{display:block;font:600 22px/1.1 "IBM Plex Sans",sans-serif}
+.big span{font-size:12.5px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.pins{list-style:none;margin:10px 0 0;padding:0;font-size:14px;display:grid;gap:7px}
+.pins b{font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.key span{font:600 12px/1 "IBM Plex Sans Condensed",sans-serif;padding:4px 7px;border-radius:5px}
+#files{border-top:1px solid var(--line);padding-top:14px}
+#files p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+#dlStl{margin-top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--on);color:var(--onink);font-weight:600;cursor:pointer}
+#dlStl:disabled{opacity:.55;cursor:default}
+.note{font-size:13px;color:var(--muted);margin:0}
+@media (max-width:899px){#panel{height:auto;border-left:0;border-top:1px solid var(--line);padding:18px 16px 32px}}
+</style>
+<aside id="panel">
+  <section id="card" aria-live="polite">
+    <p class="role">Tap any part or pin</p>
+    <h2>ELEGOO UNO R3</h2>
+    <p class="d">An Arduino UNO R3–compatible board built around the ATmega328P. Tap a chip, connector, LED or header pin on the model to see what it does.</p>
+  </section>
+
+  <section>
+    <h3>Board at a glance</h3>
+    <div class="big">
+      <div><b>68.6</b><span>mm long</span></div>
+      <div><b>53.3</b><span>mm wide</span></div>
+      <div><b>≈25</b><span>grams</span></div>
+    </div>
+    <dl class="specs">
+      <dt>Microcontroller</dt><dd>ATmega328P, 16 MHz</dd>
+      <dt>USB chip</dt><dd>ATmega16U2 (USB-to-serial)</dd>
+      <dt>Logic level</dt><dd>5 V</dd>
+      <dt>DC jack / VIN</dt><dd>7–12 V recommended, 6–20 V limits</dd>
+      <dt>Digital pins</dt><dd>14, six with PWM (3, 5, 6, 9, 10, 11)</dd>
+      <dt>Analog inputs</dt><dd>6 (A0–A5), 10-bit</dd>
+      <dt>Per I/O pin</dt><dd>20 mA (40 mA absolute max)</dd>
+      <dt>3.3V pin</dt><dd>50 mA max</dd>
+      <dt>Memory</dt><dd>32 KB flash · 2 KB SRAM · 1 KB EEPROM</dd>
+      <dt>Built-in LED</dt><dd>Pin 13 (“L”)</dd>
+      <dt>Height</dt><dd>1.6 mm board, ≈14.9 mm overall</dd>
+      <dt>Mounting</dt><dd>4 × Ø3.2 mm holes (M3)</dd>
+    </dl>
+  </section>
+
+  <details>
+    <summary>Pin functions</summary>
+    <ul class="pins">
+      <li><b>D0 RX, D1 TX</b> — serial, shared with USB; keep free while uploading</li>
+      <li><b>D2, D3</b> — external interrupts 0 and 1</li>
+      <li><b>~3, ~5, ~6, ~9, ~10, ~11</b> — PWM with analogWrite()</li>
+      <li><b>10–13</b> — SPI: SS, MOSI, MISO, SCK (also on the ICSP header)</li>
+      <li><b>A4, A5</b> — I²C SDA and SCL (also the SDA/SCL pins by AREF)</li>
+      <li><b>13</b> — built-in “L” LED</li>
+      <li><b>VIN, 5V, 3.3V, GND</b> — power in and out</li>
+      <li><b>D7 to D8 gap</b> — 4.06 mm instead of 2.54 mm, so shields only fit one way</li>
+    </ul>
+    <div class="key" aria-label="Pin label colours">
+      <span style="background:#e8eef9;color:#1c4aa0">Digital</span><span style="background:#e1f2e7;color:#146334">Analog</span>
+      <span style="background:#fbe3e2;color:#a3221b">Power</span><span style="background:#26272b;color:#fff">Ground</span>
+      <span style="background:#fff0d1;color:#80530a">Serial</span><span style="background:#ddf2f1;color:#0c6464">I²C</span>
+    </div>
+  </details>
+
+  <section id="files">
+    <h3>Use it in your own designs</h3>
+    <button id="dlStl" disabled>Download STL</button>
+    <p id="dlNote">Millimetres, Z up, origin at the bottom-left corner of the board underside — the same coordinates as the hole and pin positions here. Imports straight into Tinkercad or Fusion for enclosures and mounts.</p>
+  </section>
+
+  <p class="note">Outline, holes, headers, connectors and chips follow the open UNO R3 reference layout that this board copies; small parts are placed from photos of the kit board (within about 0.5 mm). Silkscreen shows labels only, no logos.</p>
+</aside>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="./uno-app.js"></script>
+<script>
+{
+  const s = document.querySelector('script[type=module][src="./uno-app.js"]'), L = document.getElementById('loading');
+  const fail = () => { if (!window.__uno && L && !L.hidden) L.textContent = 'The 3D engine could not load. Check your connection and reload the page.'; };
+  if (s) s.addEventListener('error', fail);
+  setTimeout(fail, 30000);
+}
+</script>
+</body>
+</html>
